@@ -1,0 +1,436 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Montserrat', sans-serif;
+    color: #fff;
+}
+html,body{
+    height: 100%;
+    width: 100%;
+
+}
+body::-webkit-scrollbar{
+    display: none;
+}
+*::selection{
+    background-color: #fff;
+    color: #95C11E;
+}
+#cursor{
+    height: 20px;
+    width: 20px;
+    background-color: #95C11E;
+    border-radius: 50%;
+    position: fixed;
+    z-index: 99;
+}
+
+#blur{
+    height: 300px;
+    width: 300px;
+    background-color: #96c11e49;
+    border-radius: 50%;
+    position: fixed;
+    filter: blur(50px);
+    z-index: 9;
+}
+
+#nav{
+
+    height: 110px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 0 100px;
+    /* margin-top: 20px; */
+    position: fixed;
+    gap: 30px;
+    /* background-color: blue; */
+    z-index: 99;
+}
+#nav h4{
+    text-transform: uppercase;
+
+}
+#nav img{
+    height: 70px;
+}
+video{
+    width: 100%;
+    height: 100%;
+    position: fixed;
+    object-fit: cover;
+    z-index: -1;
+}
+#main{
+  position: relative;
+  background-color: rgb(0,0,0,0.37);
+}
+#page1{
+    min-height: 100vh;
+    width: 100%;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    flex-direction: column;
+    z-index: 10;
+}
+#page1 h1{
+    font-size: 100px;
+    font-weight: 800;
+    position: relative;
+}
+#page1 h1::before{
+    content: "Eat. Drink. Play.";
+    position: absolute;
+    color: black;
+    top: -4px;
+    left: -4px;
+    -webkit-text-stroke:2px #95C11E ;
+    z-index: -1;
+}
+#page1 h2{
+   font-size: 30px;
+   font-weight:100 ;
+   margin-top: 10px;
+   margin-bottom: 20px;
+}
+#page1 p{
+    width: 40%;
+}
+
+#page1  #arrow{
+    height: 100px;
+    width: 100px;
+    background-color: transparent;
+    border: 2px solid #95C11E;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    left:0%;
+    bottom: 5%;
+    transition: all ease 0.7s;
+}
+#page1  #arrow i{
+    font-size: 30px;
+    font-weight: 500;
+}
+#page1  #arrow:hover{
+    scale: 0.5;
+    background-color: #95C11E;
+}
+
+#page2{
+    min-width: 100vh;
+    width: 100%;
+    z-index: 10;
+}
+
+#scroller{
+    white-space: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+#scroller::-webkit-scrollbar{
+    display: none;
+}
+#scroller-1{
+    display: inline-block;
+    white-space: nowrap;
+    animation-name: scroll;
+    animation-duration:  30s;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    position: relative;
+    z-index: 10;
+}
+ 
+#scroller h4{
+    display: inline-block;
+    font-size: 90px;
+    font-weight: 700;
+    transition: all 0.5s;
+    margin-left: 10px;
+    color: black;
+     
+    -webkit-text-stroke: 2px #95C11E;
+}
+#scroller h4:hover{
+     color: #95C11E;
+}
+
+#aboutus{
+    height: 50vh;
+    width: 100%;
+    margin-top: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 0 30px;
+    position: relative;
+    z-index: 10;
+}
+#aboutus img{
+    height: 180px;
+    width: 180px;
+    border-radius: 20px;
+    object-fit: cover;
+}
+#aboutus-p{
+    width: 45%;
+    text-align: center;
+}
+#aboutus-p h3{
+    font-size: 60px;
+    margin-bottom: 30px;    
+}
+#aboutus-p p{
+    font-size: 20px;
+    font-weight: 100;
+    line-height: 25px;
+}
+
+#card-container{
+    margin-top: 60px;
+    height: 60vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 50px;
+    position: relative;
+    z-index: 10;
+}
+.cards{
+    height: 85%;
+    width: 25%;
+    border-radius: 17px;
+    background-position: center;
+    background-size: cover;
+
+}
+#card1{
+    background-image: url('img/home-toptracer.avif');
+}
+#card2{
+    background-image: url('img/card2.avif');
+}
+#card3{
+    background-image: url('img/card3.avif');
+}
+
+.overlay{
+    border-radius: 17px;
+    height: 100%;
+    width: 100%;
+    padding: 40px;
+    padding-top: 55px;
+    background-color: #95C11E;
+    text-align: justify;
+    overflow: hidden;
+    opacity: 0;
+    transition: all ease 1.2s;
+}
+.overlay h4{
+    color: #000;
+    font-size: 25px;
+    white-space: nowrap;
+    margin-bottom: 10px;    
+}
+.overlay p{
+    color: #000;
+    line-height: 20px;
+     
+}
+.cards:hover .overlay{
+    opacity: 1;
+}
+.cards:hover{
+    transform: rotate3d(-1,1,0,20deg);
+}
+#green-div{
+    background: linear-gradient(to left bottom,  #119E3A ,#ACE022);
+    height: 37vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between; 
+    margin-top: 50px;
+}
+#green-div img{
+    height: 100%;
+    object-fit: cover;
+    width: 16%;   
+}
+#green-div h4{
+    font-size: 23px;
+    color: #000;
+    width: 40%;
+    text-align: center;
+    line-height: 40px;
+    
+}
+
+#page3{
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+#page3>p{
+    width: 60%;
+    font-size: 30px;
+    line-height: 40px;
+    text-align: center;
+}
+#page3 img{
+    height: 30px;
+     
+    position: absolute;
+}
+#page3 #colon1{
+    left: 15%;
+    top: 25%;
+}
+#page3 #colon2{
+    right: 18%;
+    bottom: 27%;
+}
+#page4{
+    height: 50vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    gap: 30px;
+}
+#page4 h1{
+    font-size: 70px;
+    color: #000;
+    -webkit-text-stroke:2px#fff ;
+    position: absolute;
+    top: 5%;  
+    font-weight:800 ;
+}
+.elem{
+    height: 40%;
+    width: 27%;
+    border-radius: 2%;  
+    overflow: hidden;
+    position: relative;
+}
+.elem img{
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+    scale: 1.2;
+}
+.elem h4{
+    background-color: #95C11E;
+    color: #000;
+    height: 100%;
+    text-align: center;
+    width: 100%;
+     display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 25px;  
+    font-weight: 800;  
+    position: absolute;
+    transition: all ease 0.8s;
+    z-index: 10;
+}
+.elem:hover h4{
+    color: #fff;
+    background-color: transparent;
+
+}
+.elem:hover img{
+    scale: 1;
+}
+
+#footer{
+    height: 50vh;
+    width: 100%;
+    background: linear-gradient(to left bottom,  #15b944 ,#ACE022);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 98px;
+    padding: 0 90px;
+    
+}
+#footer>img{
+    left:0;
+    position: absolute;
+    height: 100%;
+    z-index: 0;
+}
+#f1 img{
+    height: 100px;
+     margin-bottom: 20px;
+    width: 100px;
+}
+ 
+#f1,#f2,#f3,#f4{
+    z-index: 2;
+}
+#f1 i{
+     
+    font-size: 23px;
+    color: rgb(24, 23, 23);
+    padding: 3px;
+}
+ 
+
+#footer h3{
+    color: #000;
+    line-height: 29px;
+    font-size: 25px;
+    font-weight: 900;
+    white-space: nowrap;
+}
+#footer p{
+    color: #000;
+    line-height: 19px;
+    font-size: 17px;
+}
+.f5{
+    position: absolute;
+    bottom:2%;
+    left:30%;
+}
+
+#footer:hover h3{
+cursor: pointer;
+color: #fff;
+}
+
+
+
+
+
+
+
+
+
+
+
+@keyframes scroll {
+    from{
+        transform: translateX(0);
+    }
+    to{
+        transform: translateX(-100%);
+    }
+}
